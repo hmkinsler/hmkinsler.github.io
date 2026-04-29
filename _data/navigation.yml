@@ -3,7 +3,7 @@ main:
   - title: "About"
     url: /about/
   - title: "Blog"
-    url: /blog
+    url: /page-archive
   - title: "Research Projects"
     url: /research/
   - title: "Teaching"
