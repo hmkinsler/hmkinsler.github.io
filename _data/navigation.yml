@@ -2,6 +2,8 @@
 main:
   - title: "About"
     url: /about/
+  - title: "Blog"
+    url: /blog
   - title: "Research Projects"
     url: /research/
   - title: "Teaching"
