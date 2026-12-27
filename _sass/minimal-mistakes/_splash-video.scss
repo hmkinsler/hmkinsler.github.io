@@ -1,0 +1,173 @@
+/* ==========================================================================
+   SPLASH VIDEO HERO
+   ========================================================================== */
+
+$splash-video-masthead-height: 4.05em !default; // subtracted so hero + masthead fill the screen
+$splash-video-text-width: 34em !default;
+$splash-video-fade: 14em !default;
+
+// Left edge of the masthead's centered container plus its 1em padding, so the
+// hero text lines up with the site title at every width.
+$splash-video-gutter: "(max(0px, (100% - #{$max-width}) / 2) + 1em)";
+
+// A 0.75 aubergine scrim keeps white text above 4.5:1 even over a pure white frame.
+$splash-video-scrim: rgba(#240229, 0.75) !default;
+
+.page__hero--splash-video {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  min-height: calc(100vh - #{$splash-video-masthead-height});
+  min-height: calc(100svh - #{$splash-video-masthead-height}); // excludes mobile browser toolbars
+  margin-bottom: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #240229;
+  background-position: 78% center; // keeps the hands and iron in frame
+
+  .splash-video__media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% center;
+    visibility: hidden; // poster shows until playback starts
+  }
+
+  &.is-started .splash-video__media {
+    visibility: visible;
+  }
+
+  // The scrim belongs to the text box, so it always covers the text.
+  .splash-video__content {
+    position: relative;
+    -ms-flex-item-align: start;
+    align-self: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.5em 1em 5em;
+    background: linear-gradient(
+      to bottom,
+      $splash-video-scrim calc(100% - 5em),
+      rgba(#240229, 0)
+    );
+  }
+
+  .page__title {
+    margin-top: 0;
+  }
+
+  .splash-video__toggle {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    width: 44px; // comfortable touch target
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    color: #7decfe;
+    background-color: rgba(#240229, 0.85);
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    cursor: pointer;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    &[hidden],
+    .splash-video__icon-play,
+    &.is-paused .splash-video__icon-pause {
+      display: none;
+    }
+
+    &.is-paused .splash-video__icon-play {
+      display: inline;
+    }
+
+    &:hover {
+      color: #240229;
+      background-color: #7decfe;
+    }
+  }
+
+  .splash-video__toggle:focus-visible,
+  .btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #000;
+  }
+
+  @include breakpoint($large) {
+    background-position: center;
+
+    .splash-video__media {
+      object-position: center;
+    }
+
+    .splash-video__content {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+      -ms-flex-item-align: stretch;
+      align-self: stretch;
+      width: calc(#{$splash-video-gutter} + #{$splash-video-text-width + $splash-video-fade});
+      max-width: 100%;
+      padding: 2em $splash-video-fade 2em calc(#{$splash-video-gutter});
+      background: linear-gradient(
+        to right,
+        $splash-video-scrim calc(100% - #{$splash-video-fade}),
+        rgba(#240229, 0)
+      );
+    }
+  }
+}
+
+// Short page banner. Keeps the footage's 4:1 shape, with the title along the
+// bottom so it stays clear of faces.
+.page__hero--splash-video.page__hero--banner-video {
+  min-height: clamp(240px, 25vw, 400px);
+  margin-bottom: 2em;
+
+  .splash-video__content {
+    display: block;
+    -ms-flex-item-align: end;
+    align-self: flex-end;
+    width: 100%;
+    padding: 4em calc(#{$splash-video-gutter} + 3.5em) 1.25em calc(#{$splash-video-gutter}); // right side clears the button
+    background: linear-gradient(
+      to top,
+      $splash-video-scrim calc(100% - 4em),
+      rgba(#240229, 0)
+    );
+  }
+
+  .page__title {
+    margin-bottom: 0;
+  }
+}
+
+// No content below the video, so the footer sits directly against it.
+.splash-video-page .page__footer {
+  margin-top: 0;
+}

@@ -1,0 +1,177 @@
+/* ==========================================================================
+   PAGE LAYOUTS
+   Tweaks for individual pages, scoped by the `classes` set in front matter
+   ========================================================================== */
+
+/* Round profile photo in the sidebar, on every page */
+.author__avatar img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Buttons side by side, wrapping on narrow screens */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  margin: 1em 0 2em;
+
+  .btn {
+    margin: 0;
+  }
+}
+
+/* About
+   ========================================================================== */
+
+.about-page {
+  .about-photo {
+    display: block;
+    width: 100%;
+    max-width: 16em;
+    margin: 0 auto 1.5em;
+    border-radius: $border-radius;
+
+    @include breakpoint($medium) {
+      float: right;
+      max-width: 13em;
+      margin: 0.35em 0 1em 1.5em;
+    }
+  }
+
+  // The larger photo replaces the small one where both would be in view.
+  .author__avatar {
+    @include breakpoint($large) {
+      display: none;
+    }
+  }
+
+  // Keep the three photos in one row on phones too.
+  figure.third > a {
+    width: calc(33.3333% - 0.5em);
+  }
+}
+
+/* Research
+   ========================================================================== */
+
+.research-page {
+  .archive__item-teaser img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .feature__item--left .archive__item-teaser,
+  .feature__item--right .archive__item-teaser {
+    margin-bottom: 1em;
+  }
+
+  .feature__wrapper:last-child {
+    border-bottom: 0;
+  }
+
+  @include breakpoint($small) {
+    .feature__item--left .archive__item,
+    .feature__item--right .archive__item {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .feature__item--right {
+      text-align: start;
+
+      .archive__item {
+        flex-direction: row-reverse;
+      }
+
+      .archive__item-body {
+        flex: 1;
+        padding-inline: 0 2em;
+      }
+    }
+
+    .feature__item--left .archive__item-body {
+      padding-inline-start: 2em;
+    }
+
+    .feature__item--left .archive__item-teaser,
+    .feature__item--right .archive__item-teaser {
+      flex: none;
+      margin-bottom: 2em;
+    }
+  }
+}
+
+/* Teaching
+   ========================================================================== */
+
+.teaching-page {
+  .course-list {
+    margin: 1em 0 2em;
+
+    dt {
+      margin-top: 1em;
+      font-weight: bold;
+    }
+
+    dd {
+      margin: 0.15em 0 0;
+      color: $muted-text-color;
+      font-size: $type-size-5 * 0.85;
+    }
+  }
+
+  .course-list__tag {
+    display: inline-block;
+    margin-inline-start: 0.5em;
+    padding: 0.1em 0.6em;
+    color: #fff;
+    font-size: 0.85em;
+    font-weight: bold;
+    background-color: $primary-color;
+    border-radius: 1em;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin: 1em 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 0.3em 0.9em;
+      font-size: $type-size-5 * 0.85;
+      background-color: $footer-background-color;
+      border-radius: 2em;
+    }
+  }
+}
+
+/* CV
+   ========================================================================== */
+
+.cv-page {
+  .button-row {
+    margin: 0 0 1.25em;
+  }
+
+  .cv-embed {
+    display: none; // phones get the buttons instead
+
+    @include breakpoint($medium) {
+      display: block;
+      width: 100%;
+      height: 90vh;
+      min-height: 600px;
+      border: 1px solid $border-color;
+      border-radius: $border-radius;
+    }
+  }
+}

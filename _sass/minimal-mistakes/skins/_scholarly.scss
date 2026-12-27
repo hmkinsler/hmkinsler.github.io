@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Scholarly skin
+   ========================================================================== */
+
+/* Palette */
+$aubergine: #240229;
+$deep-purple: #371648;
+$indigo: #433671;
+$periwinkle: #5261b3;
+$plum: #6e486d;
+$lavender: #9899cb;
+$sky: #91b9fc;
+$cyan: #7decfe;
+$gold: #c9b458;
+$mist: #f7f5fb;
+
+/* Colors */
+$background-color: $mist !default;
+$text-color: $deep-purple !default;
+$muted-text-color: $plum !default;
+$primary-color: $indigo !default;
+$border-color: mix($lavender, $mist, 40%) !default;
+$code-background-color: mix($lavender, $mist, 15%) !default;
+$code-background-color-dark: mix($lavender, $mist, 40%) !default;
+$form-background-color: mix($lavender, $mist, 15%) !default;
+$footer-background-color: mix($lavender, $mist, 25%) !default;
+$link-color: $periwinkle !default;
+$link-color-hover: $indigo !default;
+$link-color-visited: $plum !default;
+$masthead-link-color: $indigo !default;
+$masthead-link-color-hover: $aubergine !default;
+$yiq-contrasted-dark-default: $aubergine !default;
+
+h1, h2, h3, h4, h5, h6 {
+  color: $aubergine;
+}
+
+.btn.btn--primary {
+  color: $mist;
+}
+
+/* Footnotes: the theme's gray is too pale on this background */
+.page__content {
+  .footnote,
+  .footnotes,
+  .footnotes p,
+  .footnotes li,
+  a.footnote,
+  a.reversefootnote {
+    color: $plum;
+  }
+}
+
+/* Dark hero banners */
+.page__hero--overlay {
+  .page__title,
+  .page__lead {
+    color: $mist;
+  }
+
+  .btn.btn--light-outline {
+    color: $aubergine;
+    background-color: $cyan;
+    border-color: $cyan;
+    text-shadow: none;
+
+    &:hover {
+      background-color: $sky;
+      border-color: $sky;
+    }
+  }
+}
+
+/* Dark masthead */
+div.masthead {
+  background-color: $aubergine;
+  border-bottom-color: $aubergine;
+
+  .greedy-nav {
+    background: $aubergine;
+
+    a,
+    a:hover {
+      color: $mist;
+    }
+
+    .visible-links a::before {
+      background: $cyan;
+    }
+
+    /* dropdown menu on narrow screens sits on a light panel */
+    .hidden-links a,
+    .hidden-links a:hover {
+      color: $indigo;
+    }
+  }
+
+  .navicon,
+  .navicon::before,
+  .navicon::after {
+    background: $mist;
+  }
+
+  .close .navicon {
+    background: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid $cyan;
+    outline-offset: 2px;
+  }
+}

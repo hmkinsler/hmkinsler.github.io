@@ -6,8 +6,12 @@ title: "DIY Book Scanner"
 classes: wide
 
 header:
-  overlay_color: "#000"
-  overlay_filter: "0.5"
+  overlay_color: "#240229"
+  banner_video:
+    webm: /assets/media/diybookscanner_header.webm
+    mp4: /assets/media/diybookscanner_header.mp4
+    poster: /assets/media/diybookscanner_header_poster.jpg
+    position: "85% 10%"
 ---
 
   As part of my archival research and work with the [Fourth Ward Oral History Project](fourthwardhistory.org), I have been working on developing our process for obtaining, processing, and digitizing historical records relating to the urban renewal process in Raleigh. Using open-source designs, I built my own version of [*The Archivist*](https://diybookscanner.org/archivist/), a scanner design developed by Daniel Reetz and documented as part of the [DIY Book Scanning online community](https://www.diybookscanner.org/en/index.html)

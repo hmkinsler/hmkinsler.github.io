@@ -12,19 +12,19 @@
 
 # theme                  : "minimal-mistakes-jekyll"
 # remote_theme           : "mmistakes/minimal-mistakes"
-minimal_mistakes_skin    : "default" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
+minimal_mistakes_skin    : "scholarly" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 
 # Site Settings
 locale                   : "en-US"
 rtl                      : # true, false (default) # turns direction of the page into right to left for RTL languages
-title                    : "Haley M. Kinsler, PhD Student"
+title                    : "Haley M. Kinsler, PhD Candidate"
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "Haley M. Kinsler"
 description              : # "An amazing website."
-url                      : "https://hmkinsle.github.io"
+url                      : "https://hmkinsler.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
-repository               : "hmkinsle/hmkinsler.github.io"
+repository               : "hmkinsler/hmkinsler.github.io"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
 masthead_title           : # overrides the website title displayed in the masthead, use " " for no title
@@ -114,8 +114,8 @@ analytics:
 # Site Author
 author:
   name             : "Haley M. Kinsler"
-  avatar           : "/assets/images/profile_pic.jpg"
-  bio              : "PhD Student in Communications, Rhetoric, & Digital Media"
+  avatar           : "/assets/images/profile_pic-avatar.jpg"
+  bio              : "PhD Candidate in Communication, Rhetoric, & Digital Media at North Carolina State University"
   location         : "Raleigh, North Carolina"
   links:
 #    - label: "Your Website"
@@ -129,7 +129,7 @@ author:
 #      url: "https://instagram.com/"
     - label: "Email"
       icon: "fas fa-fw fa-envelope-square" 
-      url: "hmkinsle@ncsu.edu" 
+      url: "mailto:hmkinsle@ncsu.edu" 
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/hmkinsler"

@@ -6,8 +6,12 @@ title: "The Fourth Ward Oral History Project"
 classes: wide
 
 header:
-  overlay_color: "#000"
-  overlay_filter: "0.5"
+  overlay_color: "#240229"
+  banner_video:
+    webm: /assets/media/fourthward_header.webm
+    mp4: /assets/media/fourthward_header.mp4
+    poster: /assets/media/fourthward_header_poster.jpg
+    position: "40% center"
 ---
 
 In 2023, the Fourth Ward Oral History Project was started by myself and Brody McCurdy (PhD Student in CRDM, North Carolina State University) as part of a partnership between Raleigh activists, historians, and members of the Fourth Ward Historic Neighborhood Association.

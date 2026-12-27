@@ -3,67 +3,67 @@ permalink: /teaching/
 layout: single
 author_profile: true
 title: Teaching
-classes: wide
+classes: wide teaching-page
 
 header:
-  overlay_color: "#000"
-  overlay_filter: "0.5"
+  overlay_color: "#240229"
 ---
 
-Since 2023, I have been an instructor of record for ENG 101: Academic Writing and Research in the English Department at North Carolina State University. I received my pedagogical training during my time in the M.A. in English program, which involved both coursework and a semester of mentorship under one of the faculty who teaches the course. 
+Starting in 2023, I was an instructor of record for ENG 101: Academic Writing and Research in the English Department at North Carolina State University. I received my pedagogical training during my time in the M.A. in English program, which involved both coursework and a semester of mentorship under one of the faculty who teaches the course. Since moving into an interdisciplinary doctoral program, I have expanded my teaching experience, bridging across instruction in English, communication, and media studies, with particular focuses on issues pertaining to technology and society, digital media production, critical making, and critical AI. 
 
 Portfolio Materials
-=====
-<a href="https://drive.google.com/file/d/15t-Xt5FB2DqJy2Gx5j3WyLfM82FkoiDw/view?usp=sharingm" class="btn btn--primary">Philosophy of Teaching Statement</a>
+-----
+<div class="button-row">
+  <a href="https://drive.google.com/file/d/15t-Xt5FB2DqJy2Gx5j3WyLfM82FkoiDw/view?usp=sharingm" class="btn btn--primary">Philosophy of Teaching Statement</a>
+  <a href="edtech" class="btn btn--primary">Statement on Teaching with Technology</a>
+  <a href="https://drive.google.com/file/d/12WslFW5_MxEKRPpaYkSIOKCFd0tSUMPT/view?usp=sharing" class="btn btn--primary">Peer Teaching Observation</a>
+</div>
 
-<a href="edtech" class="btn btn--primary">Statement on Teaching with Technology</a>
+Courses Taught
+------
+COM 354: Critical Media Making
+: Spring 2027 <span class="course-list__tag">Upcoming</span>
 
-<a href="https://drive.google.com/file/d/12WslFW5_MxEKRPpaYkSIOKCFd0tSUMPT/view?usp=sharing" class="btn btn--primary">Peer Teaching Observation</a>
+COM 267: Electronic Media Writing: Theory And Practice
+: Fall 2026
 
-Student Evaluations
-======
-<a href="https://drive.google.com/file/d/1xK6Y7vbk6YTgfcoYJBKlOO5YYJZFEITW/view?usp=drive_link" class="btn btn--primary">Fall 2024</a>
+ENG 101: Academic Writing and Research
+: Spring 2026, Fall 2025, Fall 2024, Spring 2024, Fall 2023
+{: .course-list}
 
-<a href="https://drive.google.com/file/d/1NaX18hZgo5fJtXhNtVTh6vsTf1xSqmbc/view?usp=drive_link" class="btn btn--primary">Spring 2024</a>
+Certificates and Training
+------
+COM 354: Critical Media Making
+: Fall 2026
+: Guided doctoral teaching under advising of Dr. Fernanda Duarte, North Carolina State University
 
-<a href="https://drive.google.com/file/d/1TVFmTHUGiVzBWCyLB-pxPk05LD-fdokX/view?usp=drive_link" class="btn btn--primary">Fall 2023</a>
+CRD 704: Communication, Technology, & Pedagogy
+: Fall 2025
 
-Certificates
-======
 [NCSU Advanced Teaching Certificate](https://drive.google.com/file/d/1_PxXZj64rQk2eCbsm7RcpyScuMVECm5A/view?usp=sharing)
-_Summer 2025_
+: Summer 2025
+
+ENG 327: Language & Gender
+: Fall 2024
+: Guided doctoral teaching under advising of Dr. Robin Dodsworth, North Carolina State University
+
+ENG 624: Teaching College Composition
+: Fall 2023
+
+ENG 511: Theory and Research in Composition
+: Spring 2022
 
 North Carolina Early Childhood Credential
-_Spring 2019_
+: Spring 2019
+{: .course-list}
 
 Skills & Instructional Tools
-======
+------
 - Adobe Premiere
 - Excalidraw
 - Google Workspace & Suite
 - Moodle
+- Canvas
 - Open Broadcaster Software
 - Perusall
-
-Coursework
-======
-
-ENG 624: Teaching College Composition
-_Fall 2023_
-
-ENG 511: Theory and Research in Composition
-_Spring 2022_
-
-ENG 327: Language & Gender
-_Fall 2024_
-_Guided doctoral teaching under advising of Dr. Robin Dodsworth, NCSU_
-
-CRD 704: Communication, Technology, & Pedagogy
-_ Fall 2025_
-
-Semesters Taught
-======
--   ENG 101, Fall 2023
--   ENG 101, Spring 2024
--   ENG 101, Fall 2024
--   ENG 101, Fall 2025
+{: .skill-tags}

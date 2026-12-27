@@ -1,0 +1,35 @@
+{% comment %}
+  Hero with a decorative looping background video, enabled per page through
+  `header.splash_video` (fills the screen) or `header.banner_video` (short page banner).
+  Both take webm, mp4 and poster; banners also take `position`, the part of the
+  frame to keep when it is cropped, e.g. "85% 20%".
+  The poster is the hero's background, so it shows whenever the video doesn't.
+{% endcomment %}
+{% assign splash_video = page.header.splash_video | default: page.header.banner_video %}
+
+<div class="page__hero--overlay page__hero--splash-video{% if page.header.banner_video %} page__hero--banner-video{% endif %}" style="background-image: url('{{ splash_video.poster | relative_url }}');{% if splash_video.position %} background-position: {{ splash_video.position }};{% endif %}">
+  <video class="splash-video__media" autoplay muted loop playsinline disablepictureinpicture poster="{{ splash_video.poster | relative_url }}" aria-hidden="true" tabindex="-1"{% if splash_video.position %} style="object-position: {{ splash_video.position }};"{% endif %}>
+    <source src="{{ splash_video.webm | relative_url }}" type="video/webm">
+    <source src="{{ splash_video.mp4 | relative_url }}" type="video/mp4">
+  </video>
+  <div class="splash-video__content">
+    <h1 id="page-title" class="page__title" itemprop="headline">{{ page.title | default: site.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
+    {% if page.excerpt %}
+      <p class="page__lead">{{ page.excerpt | markdownify | remove: "<p>" | remove: "</p>" }}</p>
+    {% endif %}
+    {% if page.header.actions %}
+      <p>
+      {% for action in page.header.actions %}
+        <a href="{{ action.url | relative_url }}" class="btn btn--light-outline btn--large">{{ action.label | default: site.data.ui-text[site.locale].more_label | default: "Learn More" }}</a>
+      {% endfor %}
+      </p>
+    {% endif %}
+  </div>
+  <button type="button" class="splash-video__toggle" aria-label="Pause video" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path class="splash-video__icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>
+      <path class="splash-video__icon-play" d="M8 5l11 7-11 7z"/>
+    </svg>
+  </button>
+</div>
+<script src="{{ '/assets/js/splash-video.js' | relative_url }}"></script>

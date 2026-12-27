@@ -2,10 +2,13 @@
 main:
   - title: "About"
     url: /about/
-  - title: "Blog"
-    url: /page-archive
-  - title: "Research Projects"
+  # Blog is offline for now; to restore, uncomment and remove "published: false" in _pages/page_archive.html
+  # - title: "Blog"
+  #   url: /page-archive
+  - title: "Research"
     url: /research/
+  - title: "Publications"
+    url: /publications/
   - title: "Teaching"
     url: /teaching/
   - title: "CV"
