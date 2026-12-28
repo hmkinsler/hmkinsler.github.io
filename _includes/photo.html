@@ -1,0 +1,8 @@
+{% comment %}
+  Content photo. Parameters: src, alt, ratio (optional crop, e.g. "16 / 9"),
+  position (part to keep when cropped), caption.
+{% endcomment %}
+<figure class="photo">
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape_once }}" loading="lazy"{% if include.ratio %} style="aspect-ratio: {{ include.ratio }}; object-position: {{ include.position | default: 'center' }};"{% endif %}>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

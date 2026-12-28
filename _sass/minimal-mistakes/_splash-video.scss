@@ -10,8 +10,8 @@ $splash-video-fade: 14em !default;
 // hero text lines up with the site title at every width.
 $splash-video-gutter: "(max(0px, (100% - #{$max-width}) / 2) + 1em)";
 
-// A 0.75 aubergine scrim keeps white text above 4.5:1 even over a pure white frame.
-$splash-video-scrim: rgba(#240229, 0.75) !default;
+// A 0.75 dark scrim keeps white text above 4.5:1 even over a pure white frame.
+$splash-video-scrim: rgba($hero-dark, 0.75) !default;
 
 .page__hero--splash-video {
   display: -webkit-box;
@@ -22,7 +22,7 @@ $splash-video-scrim: rgba(#240229, 0.75) !default;
   margin-bottom: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #240229;
+  background-color: $hero-dark;
   background-position: 78% center; // keeps the hands and iron in frame
 
   .splash-video__media {
@@ -51,7 +51,7 @@ $splash-video-scrim: rgba(#240229, 0.75) !default;
     background: linear-gradient(
       to bottom,
       $splash-video-scrim calc(100% - 5em),
-      rgba(#240229, 0)
+      rgba($hero-dark, 0)
     );
   }
 
@@ -76,8 +76,8 @@ $splash-video-scrim: rgba(#240229, 0.75) !default;
     height: 44px;
     margin: 0;
     padding: 0;
-    color: #7decfe;
-    background-color: rgba(#240229, 0.85);
+    color: $hero-accent;
+    background-color: rgba($hero-dark, 0.85);
     border: 1px solid currentColor;
     border-radius: 50%;
     cursor: pointer;
@@ -99,8 +99,8 @@ $splash-video-scrim: rgba(#240229, 0.75) !default;
     }
 
     &:hover {
-      color: #240229;
-      background-color: #7decfe;
+      color: $hero-dark;
+      background-color: $hero-accent;
     }
   }
 
@@ -137,33 +137,64 @@ $splash-video-scrim: rgba(#240229, 0.75) !default;
       background: linear-gradient(
         to right,
         $splash-video-scrim calc(100% - #{$splash-video-fade}),
-        rgba(#240229, 0)
+        rgba($hero-dark, 0)
       );
     }
   }
 }
 
-// Short page banner. Keeps the footage's 4:1 shape, with the title along the
-// bottom so it stays clear of faces.
+// Short page banner. Keeps the footage's 4:1 shape, with a large title centered
+// vertically over a scrim that is only as wide as the title.
 .page__hero--splash-video.page__hero--banner-video {
   min-height: clamp(240px, 25vw, 400px);
   margin-bottom: 2em;
 
   .splash-video__content {
-    display: block;
-    -ms-flex-item-align: end;
-    align-self: flex-end;
-    width: 100%;
-    padding: 4em calc(#{$splash-video-gutter} + 3.5em) 1.25em calc(#{$splash-video-gutter}); // right side clears the button
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -ms-flex-item-align: stretch;
+    align-self: stretch;
+    width: auto;
+    max-width: 100%;
+    padding: 1.5em 4.5em 1.5em 1em; // right side clears the button
+    // 0.65 keeps white text above 4.5:1 even over a pure white frame
     background: linear-gradient(
-      to top,
-      $splash-video-scrim calc(100% - 4em),
-      rgba(#240229, 0)
+      to right,
+      rgba($hero-dark, 0.65) calc(100% - 4.5em),
+      rgba($hero-dark, 0)
     );
   }
 
   .page__title {
     margin-bottom: 0;
+    font-size: 2.25rem;
+    font-size: clamp(2.25rem, 4.6vw, 4rem);
+    line-height: 1.1;
+    max-width: 10.5em; // long titles wrap, so the scrim leaves the footage clear
+    text-wrap: balance;
+  }
+
+  @include breakpoint($large) {
+    .splash-video__content {
+      // percentages here resolve against the full-width hero
+      padding: 1.5em 9em 1.5em calc(#{$splash-video-gutter});
+      background: linear-gradient(
+        to right,
+        rgba($hero-dark, 0.65) calc(100% - 9em),
+        rgba($hero-dark, 0)
+      );
+    }
   }
 }
 

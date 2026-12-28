@@ -209,3 +209,10 @@ $navicon-width: 1.5rem !default;
 $navicon-height: 0.25rem !default;
 $global-transition: all 0.2s ease-in-out !default;
 $intro-transition: intro 0.3s both !default;
+
+/*
+   Video banners and slideshows (skins can override)
+   ========================================================================== */
+
+$hero-dark: #240229 !default; // shading behind titles, button fill
+$hero-accent: #7decfe !default; // button icons and outlines

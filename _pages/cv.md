@@ -8,8 +8,8 @@ classes: wide cv-page
 header:
   overlay_color: "#240229"
   banner_video:
-    webm: /assets/media/cv_header.webm
-    mp4: /assets/media/cv_header.mp4
+    webm: /assets/media/cv_header.webm?v=2
+    mp4: /assets/media/cv_header.mp4?v=2
     poster: /assets/media/cv_header_poster.jpg
     position: "65% center"
 ---

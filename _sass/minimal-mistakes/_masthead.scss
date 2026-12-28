@@ -38,8 +38,55 @@
   }
 }
 
-.site-logo img {
-  max-height: 2rem;
+// The logo fills the menu bar from top to bottom and fades out where the menu
+// links begin. Only its lettering takes up room; the rest fills the free space.
+// Sizes are measured on the 1800 x 240px image, shown 4rem tall.
+$site-logo-height: 4rem !default;
+$site-logo-width: $site-logo-height * 7.5 !default; // 1800 / 240
+$site-logo-lettering: $site-logo-height * 3.42 !default; // lettering ends 820px in
+$site-logo-inset: $site-logo-height * 0.04 !default; // lettering starts 10px in
+
+.masthead .greedy-nav a.site-logo {
+  flex: none;
+  width: $site-logo-lettering;
+  height: $site-logo-height;
+  margin-block: -1.25rem;
+  margin-inline: (-$site-logo-inset) 0;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.site-logo__art {
+  position: relative;
+  flex: 1 1 0;
+  align-self: center;
+  height: $site-logo-height;
+  margin-block: -1.25rem;
+  pointer-events: none; // clicks go to the link
+
+  img {
+    position: absolute;
+    top: 0;
+    left: -$site-logo-lettering;
+    width: calc(100% + #{$site-logo-lettering});
+    max-width: $site-logo-width;
+    height: 100%;
+    object-fit: cover;
+    object-position: left;
+    // Fades both ends of the pattern; the first layer keeps the name solid.
+    $mask: linear-gradient(#000, #000) 0 42% / #{$site-logo-lettering} 57% no-repeat,
+      linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 9rem), transparent);
+    -webkit-mask: $mask;
+    mask: $mask;
+  }
+}
+
+.masthead .site-logo__art {
+  ~ .visible-links {
+    flex: 0 1 auto; // leave the free space to the artwork
+  }
 }
 
 .site-title {

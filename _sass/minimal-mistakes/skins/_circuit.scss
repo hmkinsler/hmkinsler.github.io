@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Circuit skin
+   ========================================================================== */
+
+/* Palette */
+$substrate: #06201f;
+$solder-mask: #0b3b36;
+$board: #0f6b4f;
+$trace: #2fbf8f;
+$led: #5ff0c0;
+$navy: #0c2c4a;
+$blue: #1c5d99;
+$sky: #74c3f5;
+$copper: #d9935a;
+$slate: #48625f;
+$tin: #9dbdb5;
+$silkscreen: #f2f8f5;
+
+/* Colors */
+$background-color: $silkscreen !default;
+$text-color: $substrate !default;
+$muted-text-color: $slate !default;
+$primary-color: $board !default;
+$border-color: mix($tin, $silkscreen, 50%) !default;
+$code-background-color: mix($tin, $silkscreen, 20%) !default;
+$code-background-color-dark: mix($tin, $silkscreen, 45%) !default;
+$form-background-color: mix($tin, $silkscreen, 20%) !default;
+$footer-background-color: mix($tin, $silkscreen, 35%) !default;
+$link-color: $blue !default;
+$link-color-hover: $navy !default;
+$link-color-visited: $navy !default;
+$masthead-link-color: $board !default;
+$masthead-link-color-hover: $substrate !default;
+$yiq-contrasted-dark-default: $substrate !default;
+$hero-dark: $substrate !default;
+$hero-accent: $led !default;
+
+h1, h2, h3, h4, h5, h6 {
+  color: $substrate;
+}
+
+.btn.btn--primary {
+  color: $silkscreen;
+}
+
+/* Footnotes: the theme's gray is too pale on this background */
+.page__content {
+  .footnote,
+  .footnotes,
+  .footnotes p,
+  .footnotes li,
+  a.footnote,
+  a.reversefootnote {
+    color: $slate;
+  }
+}
+
+/* Dark hero banners */
+.page__hero--overlay {
+  background-color: $substrate !important; // replaces the purple set in each page's front matter
+
+  .page__title,
+  .page__lead {
+    color: $silkscreen;
+  }
+
+  .btn.btn--light-outline {
+    color: $substrate;
+    background-color: $led;
+    border-color: $led;
+    text-shadow: none;
+
+    &:hover {
+      background-color: $trace;
+      border-color: $trace;
+    }
+  }
+}
+
+/* Dark masthead */
+div.masthead {
+  background-color: $substrate;
+  border-bottom-color: $substrate;
+
+  .greedy-nav {
+    background: $substrate;
+
+    a,
+    a:hover {
+      color: $silkscreen;
+    }
+
+    .visible-links a::before {
+      background: $copper;
+    }
+
+    /* dropdown menu on narrow screens sits on a light panel */
+    .hidden-links a,
+    .hidden-links a:hover {
+      color: $board;
+    }
+  }
+
+  .navicon,
+  .navicon::before,
+  .navicon::after {
+    background: $silkscreen;
+  }
+
+  .close .navicon {
+    background: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid $led;
+    outline-offset: 2px;
+  }
+}

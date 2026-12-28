@@ -1,0 +1,30 @@
+{% comment %}
+  Photo slideshow: swipe, arrow buttons or arrow keys. Parameters:
+  label    what the slideshow shows, read out by screen readers
+  images   image paths separated by |
+  alts     one description per image, in the same order, separated by |
+  captions optional, one per image, in the same order, separated by |
+  caption  optional, a single caption for the whole set instead
+{% endcomment %}
+{% assign slides = include.images | split: "|" %}
+{% assign alts = include.alts | split: "|" %}
+{% assign captions = include.captions | split: "|" %}
+<figure class="photo slideshow" role="group" aria-roledescription="slideshow" aria-label="{{ include.label | escape_once }}">
+  <div class="slideshow__frame">
+    <div class="slideshow__track" tabindex="0" role="group" aria-label="Photos, scroll sideways to see more">
+      {% for slide in slides %}{% assign src = slide | strip %}
+      <img src="{{ src | relative_url }}" alt="{{ alts[forloop.index0] | strip | escape_once }}" width="1600" height="900"{% unless forloop.first %} loading="lazy"{% endunless %}>
+      {% endfor %}
+    </div>
+    <button type="button" class="slideshow__button slideshow__button--prev" aria-label="Previous photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="slideshow__button slideshow__button--next" aria-label="Next photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="slideshow__count" role="status" hidden></span>
+  </div>
+  {% if include.captions %}
+  <figcaption class="slideshow__captions">
+    {% for text in captions %}<span class="slideshow__caption{% if forloop.first %} is-current{% endif %}">{{ text | strip }}</span>
+    {% endfor %}
+  </figcaption>
+  {% elsif include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
+<script src="{{ '/assets/js/slideshow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

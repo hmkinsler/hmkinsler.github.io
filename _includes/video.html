@@ -1,0 +1,11 @@
+{% comment %}
+  Silent video in the page text: starts by itself, loops, has pause controls.
+  Parameters: webm, mp4, poster, label (describes the video), ratio, caption.
+{% endcomment %}
+<figure class="photo">
+  <video autoplay muted loop playsinline controls preload="metadata" poster="{{ include.poster | relative_url }}" aria-label="{{ include.label | escape_once }}" style="aspect-ratio: {{ include.ratio | default: '16 / 9' }};">
+    <source src="{{ include.webm | relative_url }}" type="video/webm">
+    <source src="{{ include.mp4 | relative_url }}" type="video/mp4">
+  </video>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

@@ -4,10 +4,22 @@
    ========================================================================== */
 
 /* Round profile photo in the sidebar, on every page */
-.author__avatar img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+.author__avatar {
+  width: 80px;
+  height: 80px;
+
+  @include breakpoint($large) {
+    width: auto;
+    height: auto;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
 }
 
 /* Buttons side by side, wrapping on narrow screens */
@@ -22,31 +34,189 @@
   }
 }
 
+/* Shared rhythm for every inner page
+   ========================================================================== */
+
+.layout--single .page__content {
+  // Comfortable line length; photos and rules still use the full column.
+  > p,
+  > ul,
+  > ol,
+  > dl {
+    max-width: 42em;
+  }
+
+  > h2 {
+    margin-top: 2.25em;
+  }
+
+  > h2 + h3 {
+    margin-top: 1.25em;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+.photo {
+  display: block;
+  margin: 2.25em 0;
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: $border-radius;
+  }
+
+  figcaption {
+    margin-top: 0.75em;
+    color: $muted-text-color;
+    font-family: $global-font-family;
+    font-size: 0.8em;
+  }
+}
+
+// The sidebar sits above the text on small screens; close the gap below it.
+@include breakpoint(max-width $large - 1px) {
+  .layout--single .sidebar {
+    margin-bottom: 0;
+  }
+}
+
+/* Photo slideshow
+   ========================================================================== */
+
+.slideshow__frame {
+  position: relative;
+}
+
+.slideshow__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; // the buttons and count show there is more
+  border-radius: $border-radius;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0;
+    border-radius: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+.slideshow__button {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0;
+  padding: 0;
+  color: $hero-accent; // matches the pause button on the videos
+  background-color: rgba($hero-dark, 0.85);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    color: $hero-dark;
+    background-color: $hero-accent;
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+  }
+}
+
+.slideshow__button--prev {
+  left: 0.75rem;
+}
+
+.slideshow__button--next {
+  right: 0.75rem;
+}
+
+.slideshow__count {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.2em 0.8em;
+  color: #fff;
+  font-family: $global-font-family;
+  font-size: 0.75rem;
+  background-color: rgba($hero-dark, 0.85);
+  border-radius: 2em;
+  pointer-events: none;
+}
+
+// Captions share one spot, as tall as the longest, so the page doesn't jump.
+.slideshow__caption {
+  display: block;
+}
+
+.slideshow.is-ready .slideshow__captions {
+  display: grid;
+}
+
+.slideshow.is-ready .slideshow__caption {
+  grid-area: 1 / 1;
+  visibility: hidden;
+
+  &.is-current {
+    visibility: visible;
+  }
+}
+
+.slideshow__track:focus-visible,
+.slideshow__button:focus-visible {
+  outline: 3px solid $primary-color;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* Publications
+   ========================================================================== */
+
+.publications-page .page__content > h3 {
+  margin-top: 2em;
+}
+
+/* Statement on Teaching with Technology
+   ========================================================================== */
+
+.edtech-page .page__content > p > img {
+  display: block;
+  margin-top: 1em;
+  border-radius: $border-radius;
+}
+
 /* About
    ========================================================================== */
 
 .about-page {
-  .about-photo {
-    display: block;
-    width: 100%;
-    max-width: 16em;
-    margin: 0 auto 1.5em;
-    border-radius: $border-radius;
-
-    @include breakpoint($medium) {
-      float: right;
-      max-width: 13em;
-      margin: 0.35em 0 1em 1.5em;
-    }
-  }
-
-  // The larger photo replaces the small one where both would be in view.
-  .author__avatar {
-    @include breakpoint($large) {
-      display: none;
-    }
-  }
-
   // Keep the three photos in one row on phones too.
   figure.third > a {
     width: calc(33.3333% - 0.5em);
@@ -69,8 +239,31 @@
     margin-bottom: 1em;
   }
 
+  .feature__wrapper {
+    margin-bottom: 0;
+    padding: 2.25em 0;
+    border-bottom: 1px solid $border-color;
+  }
+
   .feature__wrapper:last-child {
     border-bottom: 0;
+  }
+
+  .feature__item--left,
+  .feature__item--right {
+    margin-bottom: 0;
+  }
+
+  .archive__item-title {
+    margin-top: 0;
+  }
+
+  .archive__item-excerpt p {
+    font-size: 1rem;
+  }
+
+  .archive__item-body > :last-child {
+    margin-bottom: 0;
   }
 
   @include breakpoint($small) {
@@ -101,7 +294,7 @@
     .feature__item--left .archive__item-teaser,
     .feature__item--right .archive__item-teaser {
       flex: none;
-      margin-bottom: 2em;
+      margin-bottom: 0;
     }
   }
 }
@@ -114,8 +307,16 @@
     margin: 1em 0 2em;
 
     dt {
-      margin-top: 1em;
+      margin-top: 0.9em;
+      padding-top: 0.9em;
+      border-top: 1px solid $border-color;
       font-weight: bold;
+    }
+
+    dt:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
     }
 
     dd {
