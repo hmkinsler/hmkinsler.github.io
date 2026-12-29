@@ -55,13 +55,3 @@ This exhibit was developed out of the notable excitement and response to the ini
 Commissioned as part of the inaugural week of events commemorating the history of the Fourth Ward neighborhood in partnership with the City of Raleigh, this special exhibit was on display at the City of Raleigh Museum through the month of September, 2024.
 
 {% include photo.html src="/assets/images/museum-exhibit-web.jpg" alt="Panels for the Fourth Ward museum exhibit are pictured inside of the lobby for the City of Raleigh museum" ratio="1600 / 721" caption="Exhibit panels at the City of Raleigh Museum. August 2024." %}
-
-## Conference Presentations
-
-Kinsler, H. M. (2026). _Urban removal and collective repair: Photographs and community archiving as narrative resistance in Raleigh's Fourth Ward_ [Conference presentation.] Reframing the Archive: International Conference on Photography and Visual Culture, virtual.
-
-Kinsler, H. M., Rand, R., Meekins, C., & Blaylock, J. (2026). _An archive of our own: Communal research practices as historical in(ter)vention through the Fourth Ward Oral History Project_ [Conference presentation.] Circuit Breakers: CRDM Symposium, Raleigh, NC, United States.
-
-Crowley, A., & Kinsler, H. M. (2024). _"This is the future that conservatives want": Chronotopes of trans life in North Carolina's sociopolitical climate_ [Conference presentation.] Southeastern Conference on Linguistics and Language Variety in the South V, Athens, GA, United States.
-
-Kinsler, H. M. (2024). _"There's a lot of baggage": Trans North Carolinians' orientations to Southern identity in discourse_ [Conference presentation.] Southeastern Conference on Linguistics and Language Variety in the South V, Athens, GA, United States.
